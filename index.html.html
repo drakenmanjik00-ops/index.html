@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mind × IoT — Хүн ба ухаалаг технологи</title>
+<style>
+:root{--bg:#101225;--panel:#1a1d38;--panel2:#232747;--text:#f5f3ff;--muted:#b8bad1;--a:#9c8cff;--b:#59e0c1;--pink:#ff8fb8;--line:#ffffff20}
+*{box-sizing:border-box;scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0,#33305d 0,#101225 42%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+.wrap{width:min(1100px,92%);margin:auto}header{position:sticky;top:0;background:#101225df;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:5}
+nav{height:70px;display:flex;align-items:center;justify-content:space-between}.logo{font-weight:900;font-size:1.1rem;letter-spacing:1px}.logo span{color:var(--b)}
+.links{display:flex;gap:20px;font-size:.9rem;color:var(--muted)}a{color:inherit;text-decoration:none}.links a:hover{color:var(--b)}
+.menu{display:none;background:none;color:white;border:1px solid var(--line);border-radius:9px;padding:7px}
+.hero{padding:78px 0 65px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.tag{color:var(--b);font-weight:800;letter-spacing:2px;font-size:.8rem}.hero h1{font-size:clamp(2.5rem,6vw,4.8rem);line-height:1.05;letter-spacing:-2px;margin:16px 0}.hero h1 span{color:var(--a)}
+.lead{font-size:1.1rem;color:var(--muted);max-width:620px}.btn{display:inline-block;border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;margin:8px 8px 0 0}.primary{background:var(--b);color:#10231f}.ghost{background:transparent;border:1px solid var(--line);color:white}
+.art{height:340px;display:grid;place-items:center;position:relative}.brain{width:220px;height:220px;border-radius:45% 55% 48% 52%;background:linear-gradient(135deg,#8e7dff,#3e9ec0);display:grid;place-items:center;font-size:6rem;box-shadow:0 0 90px #9c8cff55;transform:rotate(-8deg)}
+.float{position:absolute;background:#242849;border:1px solid var(--line);border-radius:15px;padding:10px 14px;box-shadow:0 10px 30px #0005;font-size:.9rem}.f1{top:12%;left:0}.f2{right:0;top:25%}.f3{bottom:12%;left:8%}.f4{bottom:8%;right:4%}
+section{padding:62px 0}.head{max-width:720px;margin-bottom:26px}.eyebrow{color:var(--b);font-weight:800;font-size:.8rem;letter-spacing:1.6px}.head h2{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.15;margin:7px 0}.head p,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(145deg,#242747,#191c35);border:1px solid var(--line);border-radius:18px;padding:21px}.ico{font-size:1.8rem}.card h3{margin:8px 0}.card p{color:var(--muted);margin:0;font-size:.95rem}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.flow .card{border-top:3px solid var(--a)}.num{font-size:1.5rem;color:var(--b);font-weight:900}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:17px}.box{background:#1b1e39;border:1px solid var(--line);border-radius:20px;padding:23px}.moods{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}.mood{background:#292d50;color:white;border:1px solid var(--line);border-radius:13px;padding:13px 5px;cursor:pointer;font-size:1rem}.mood.active{border-color:var(--b);background:#24534e}.scene{height:175px;border-radius:16px;display:grid;place-items:center;font-size:3.5rem;background:linear-gradient(130deg,#32365b,#262b47);transition:.3s;margin:15px 0}.scene.calm{background:linear-gradient(130deg,#1d6b70,#344d75)}.scene.focus{background:linear-gradient(130deg,#5b477d,#253e68)}.scene.energy{background:linear-gradient(130deg,#a44e70,#684b7c)}
+.result{padding:13px;background:#ffffff0b;border-radius:12px;color:var(--muted);min-height:65px}.small{font-size:.82rem;color:var(--muted)}
+.bar{height:9px;background:#ffffff18;border-radius:99px;overflow:hidden;margin:12px 0}.bar span{display:block;height:100%;width:50%;background:var(--b);transition:.3s}
+.quizbox{max-width:760px}.q{font-size:1.15rem;font-weight:800;margin:15px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{background:#292d50;color:white;border:1px solid var(--line);padding:12px;border-radius:12px;text-align:left;cursor:pointer}.answer:hover{border-color:var(--b)}.answer.good{background:#1d5b4c}.answer.bad{background:#713b56}#feedback{color:var(--b);min-height:28px;margin-top:12px;font-weight:700}
+footer{background:linear-gradient(90deg,#101225,#1e1940,#101225);text-align:center;padding:30px;border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:780px){.hero{grid-template-columns:1fr;padding-top:48px}.art{height:280px}.grid{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}.lab{grid-template-columns:1fr}.links{display:none}.menu{display:block}}
+@media(max-width:520px){.grid,.flow,.answers{grid-template-columns:1fr}.brain{width:175px;height:175px;font-size:5rem}.float{font-size:.78rem}}
+
+/* Colorful visual upgrade + new interactive modules */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Orbitron:wght@500;700;800&display=swap');
+body{font-family:'Nunito',system-ui,sans-serif;background:radial-gradient(circle at 12% 12%,#3b2b70 0,transparent 28%),radial-gradient(circle at 88% 28%,#124b59 0,transparent 25%),linear-gradient(135deg,#090d20,#171536 55%,#101d35);background-attachment:fixed}
+h1,h2,h3,.logo,.tag,.eyebrow,.num{font-family:'Nunito',sans-serif}
+h1 span{background:linear-gradient(90deg,#8cf7e4,#b69cff,#ff9bc7);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.card,.box{box-shadow:0 12px 35px #05081755;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-5px);border-color:#8cf7e477}
+.new-section{position:relative}
+.new-section:before{content:"";position:absolute;inset:12px 0 auto;height:1px;background:linear-gradient(90deg,transparent,#8cf7e4aa,#b69cffaa,transparent)}
+.camera-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+.camera-screen{min-height:250px;border-radius:18px;background:linear-gradient(145deg,#18264a,#281c4c);border:1px solid #8cf7e455;display:grid;place-items:center;overflow:hidden;position:relative}
+.camera-screen video{width:100%;height:100%;max-height:300px;object-fit:cover;display:none}
+.camera-screen .cam-placeholder{font-size:4rem;text-align:center;padding:20px}
+.pill{display:inline-block;padding:5px 11px;border-radius:99px;background:#8cf7e41c;color:#8cf7e4;font-size:.8rem;font-weight:800}
+.action-btn{background:linear-gradient(100deg,#5ce6ce,#9c8cff);color:#10152c;border:0;border-radius:12px;padding:11px 16px;font-weight:900;cursor:pointer;margin:5px}
+.action-btn.secondary{background:#34345e;color:white;border:1px solid #ffffff25}
+.mood-choices{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.mood-choices button{background:#292d50;color:white;border:1px solid #ffffff30;border-radius:12px;padding:10px 13px;cursor:pointer}
+.mood-choices button.selected{border-color:#59e0c1;background:#24534e}
+.smart-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.room-stage{height:300px;perspective:900px;display:grid;place-items:center;background:radial-gradient(circle,#34315d,#171a35);border-radius:20px;overflow:hidden}
+.room3d{width:230px;height:170px;position:relative;transform:rotateX(2deg) rotateY(-18deg);transform-style:preserve-3d;transition:filter .3s}
+.room-back{position:absolute;inset:0;background:var(--room-light,#f4d78c);opacity:.9;border:4px solid #ffffff66;box-shadow:inset 0 0 45px #fff7}
+.room-floor{position:absolute;left:0;right:0;bottom:-65px;height:70px;background:linear-gradient(135deg,#725b91,#3b426d);transform:rotateX(65deg);transform-origin:top}
+.room-window{position:absolute;left:22px;top:22px;width:65px;height:58px;background:linear-gradient(135deg,#9cecff,#568ac8);border:5px solid #f3e9ff;box-shadow:0 0 25px #9cecff}
+.room-lamp{position:absolute;right:35px;top:25px;font-size:2.3rem;filter:drop-shadow(0 0 15px #fff)}
+.room-sofa{position:absolute;bottom:12px;left:83px;font-size:3.1rem}
+.control{margin:13px 0}.control label{display:flex;justify-content:space-between;font-weight:800}.control input{width:100%;accent-color:#59e0c1}
+.example-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.example-card{background:linear-gradient(145deg,#26315a,#241d49);border:1px solid #ffffff20;border-radius:18px;padding:19px}
+.example-card .ico{font-size:2rem}.example-card h3{color:#a9f4e6}
+.notice{font-size:.86rem;color:#c5c8df;background:#ffffff0b;border-left:3px solid #59e0c1;padding:10px 13px;border-radius:8px}
+@media(max-width:780px){.camera-wrap,.smart-layout{grid-template-columns:1fr}.example-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.example-grid{grid-template-columns:1fr}.room-stage{height:250px}}
+
+</style></head>
+<body>
+<header><div class="wrap"><nav><a class="logo" href="#top">MIND <span>×</span> IoT</a><div class="links"><a href="#intro">Холбоо</a><a href="#psych">Сэтгэл судлал</a><a href="#lab">Туршилт</a><a href="#ethics">Ёс зүй</a><a href="#ai-lab">AI туршилт</a><a href="#smart-room">Smart Room</a><a href="#real-iot">Бодит хэрэглээ</a><a href="#quiz">Сорил</a></div><button class="menu" onclick="let x=document.querySelector('.links');x.style.display=x.style.display==='flex'?'none':'flex'">☰</button></nav></div></header>
+<main id="top"><div class="wrap hero"><div><div class="tag">ХҮН ТӨВТЭЙ ТЕХНОЛОГИ · 2026</div><h1>Технологи хүнийг <span>ойлгож</span> чадах уу?</h1><p class="lead">Сэтгэл судлал хүний зан төлөв, анхаарал, сэтгэл хөдлөлийг судалдаг. IoT эдгээрийг орчны мэдрэгч, ухаалаг төхөөрөмжтэй холбож, илүү тав тухтай орчин бүтээх боломж олгодог.</p><a class="btn primary" href="#intro">Сонирхож үзэх ↓</a><a class="btn ghost" href="#lab">Интерактив туршилт ✦</a></div><div class="art"><div class="brain">🧠</div><div class="float f1">💓 Зүрхний хэм</div><div class="float f2">🌡️ Орчны мэдрэгч</div><div class="float f3">🎧 Дуу чимээ</div><div class="float f4">💡 Ухаалаг гэрэл</div></div></div>
+<section id="intro"><div class="wrap"><div class="head"><div class="eyebrow">01 / ХОЛБОО</div><h2>Сэтгэл судлал + IoT = Хүн төвтэй орчин</h2><p>IoT төхөөрөмжүүд орчны болон хэрэглэгчийн зөвшөөрсөн мэдээллийг цуглуулж, тухайн орчныг тохируулахад тусалж болно. Харин сэтгэл судлал хүний хэрэгцээ, мэдрэмж, зан төлөвийг ойлгоход чиглэнэ.</p></div><div class="grid"><div class="card"><div class="ico">🧠</div><h3>Сэтгэл судлал</h3><p>Хүний сэтгэл хөдлөл, анхаарал, суралцах үйл явц, зан төлөвийг судална.</p></div><div class="card"><div class="ico">📡</div><h3>IoT технологи</h3><p>Мэдрэгч, сүлжээ, программ ашиглан бодит төхөөрөмжүүдийг холбож мэдээлэл дамжуулна.</p></div><div class="card"><div class="ico">✨</div><h3>Хамтын хэрэглээ</h3><p>Хүний тав тух, төвлөрөл, хүртээмжийг дэмжих орчны шийдэл бүтээж болно.</p></div></div></div></section>
+<section id="psych"><div class="wrap"><div class="head"><div class="eyebrow">02 / СЭТГЭЛ СУДЛАЛЫН ОЙЛГОЛТ</div><h2>Ямар ойлголтууд IoT-той холбогдох вэ?</h2><p>Эдгээр жишээ нь сэтгэл судлалын ойлголтыг технологийн хэрэглээтэй холбон тайлбарлана.</p></div><div class="grid">
+<div class="card"><div class="ico">🎯</div><h3>Анхаарал ба төвлөрөл</h3><p>Дуу чимээ, гэрэлтүүлгийн мэдрэгч ашиглан суралцах орчныг илүү тохиромжтой болгох.</p></div>
+<div class="card"><div class="ico">😊</div><h3>Сэтгэл хөдлөл</h3><p>Хэрэглэгч өөрийн мэдрэмжээ сонгон тэмдэглэсний дараа өрөөний гэрэл, хөгжмийн орчныг тохируулах.</p></div>
+<div class="card"><div class="ico">🔁</div><h3>Зан төлөв ба дадал</h3><p>Ухаалаг цаг, сануулагч ашиглан ус уух, завсарлага авах зэрэг дадлыг дэмжих.</p></div>
+<div class="card"><div class="ico">🧩</div><h3>Хүртээмж ба хэрэгцээ</h3><p>Дуу, гэрэл, хөдөлгөөний мэдрэгчээр ахмад настан болон хөгжлийн бэрхшээлтэй хүмүүст туслах.</p></div>
+<div class="card"><div class="ico">🌙</div><h3>Нойр ба амралт</h3><p>Гэрэлтүүлэг, өрөөний температурын тохиргоогоор амрахад таатай орчин бүрдүүлэх.</p></div>
+<div class="card"><div class="ico">🧑‍🤝‍🧑</div><h3>Хүн–компьютерийн харилцаа</h3><p>Төхөөрөмжийг ойлгомжтой, энгийн удирдлагатай зохион бүтээхэд хүний зан төлөвийг харгалзах.</p></div>
+</div></div></section>
+<section><div class="wrap"><div class="head"><div class="eyebrow">03 / ЖИШЭЭ СИСТЕМ</div><h2>Ухаалаг орчин хэрхэн ажиллах вэ?</h2><p>Жишээ: хэрэглэгч өөрөө тайван орчин хүсэж байгаагаа сонгоно. Систем гэрэлтүүлэг, дуу чимээний тохиргоог санал болгоно.</p></div><div class="flow">
+<div class="card"><div class="num">01</div><h3>Хэрэглэгчийн сонголт</h3><p class="muted">Хэрэглэгч өөрийн хэрэгцээг сонгоно.</p></div><div class="card"><div class="num">02</div><h3>Мэдрэгч</h3><p class="muted">Орчны гэрэл, дуу чимээг хэмжинэ.</p></div><div class="card"><div class="num">03</div><h3>Боловсруулалт</h3><p class="muted">Тохиргооны дүрэмд үндэслэн санал гаргана.</p></div><div class="card"><div class="num">04</div><h3>Орчны тохиргоо</h3><p class="muted">Гэрэл, төхөөрөмжийг хэрэглэгчийн сонголтоор тохируулна.</p></div></div></div></section>
+<section id="lab"><div class="wrap"><div class="head"><div class="eyebrow">04 / INTERACTIVE LAB</div><h2>Өөрийн орчноо сонгоорой</h2><p>Доорх нь сэтгэл хөдлөлийг оношлохгүй, зөвхөн хэрэглэгчийн сонголтоор орчны тохиргоо хэрхэн өөрчлөгдөхийг харуулах жижиг симулятор юм.</p></div>
+<div class="lab"><div class="box"><h3>Одоо ямар орчин хүсэж байна вэ?</h3><div class="moods"><button class="mood" onclick="setMood('calm',this)">😌 Тайван</button><button class="mood" onclick="setMood('focus',this)">🎯 Төвлөрөх</button><button class="mood" onclick="setMood('energy',this)">⚡ Эрч хүчтэй</button></div><div class="result" id="advice">Нэг сонголт хийгээрэй. Танд тохирох орчны жишээг харуулна.</div><p class="small">Таны сонголт зөвхөн энэ дэлгэц дээр ашиглагдана. Хувийн мэдээлэл хадгалахгүй.</p></div>
+<div class="box"><div class="eyebrow">SMART ROOM PREVIEW</div><div class="scene" id="scene">🏠</div><h3 id="sceneTitle">Таны орчин</h3><p class="muted" id="sceneDesc">Сонголт хийсний дараа гэрлийн өнгө болон орчны санал өөрчлөгдөнө.</p><div class="bar"><span id="meter"></span></div><p class="small" id="meterText">Орчны тохиргооны жишээ</p></div></div>
+</div></section>
+<section id="ethics"><div class="wrap"><div class="head"><div class="eyebrow">05 / ЁС ЗҮЙ БА НУУЦЛАЛ</div><h2>Ухаалаг технологи хүнийг хүндэтгэх ёстой</h2><p>Хүний зан төлөв, сэтгэл хөдлөлтэй холбоотой өгөгдөл эмзэг байж болох тул IoT системийг хариуцлагатай зохион бүтээх шаардлагатай.</p></div><div class="grid">
+<div class="card"><div class="ico">🔐</div><h3>Нууцлал</h3><p>Хэрэгтэй хамгийн бага мэдээллийг цуглуулж, зөвшөөрөлгүй дамжуулахгүй байх.</p></div>
+<div class="card"><div class="ico">🙋</div><h3>Зөвшөөрөл</h3><p>Хэрэглэгч ямар мэдээлэл цуглуулахыг ойлгож, зөвшөөрөх эсэхээ өөрөө шийддэг байх.</p></div>
+<div class="card"><div class="ico">⚖️</div><h3>Алдаагүй гэж үзэхгүй</h3><p>Мэдрэгч хүний сэтгэл хөдлөлийг бүрэн тодорхойлж чадна гэж үзэж болохгүй. Хэрэглэгчийн өөрийн үнэлэмж чухал.</p></div>
+</div></div></section>
+
+<section id="ai-lab" class="new-section"><div class="wrap">
+  <div class="head"><div class="eyebrow">07 / AI MOOD EXPERIENCE</div><h2>🧠 Камер + сэтгэл хөдлөлийн туршилт</h2>
+  <p>Камераа асааж өөрийн дүрсийг харна уу. Дараа нь тухайн үеийн мэдрэмжээ өөрөө сонгоход систем тохирох орчны санал гаргана.</p></div>
+  <div class="box camera-wrap">
+    <div><span class="pill">LIVE CAMERA DEMO</span><div class="camera-screen" style="margin-top:12px">
+      <video id="moodVideo" autoplay playsinline muted></video>
+      <div class="cam-placeholder" id="camPlaceholder">📷<br><span class="small">Камер хараахан асаагүй байна</span></div>
+    </div>
+    <button class="action-btn" onclick="startCamera()">📸 Камер асаах</button>
+    <button class="action-btn secondary" onclick="stopCamera()">Камер унтраах</button>
+    <p class="small" id="cameraStatus">Камер ашиглахын тулд зөвшөөрөл өгнө үү. Камерын дүрсийг хадгалахгүй.</p></div>
+    <div><h3>Одоо ямар мэдрэмж төрж байна вэ?</h3>
+      <div class="mood-choices">
+        <button onclick="chooseFeeling('calm',this)">😌 Тайван</button>
+        <button onclick="chooseFeeling('happy',this)">😊 Баяртай</button>
+        <button onclick="chooseFeeling('tired',this)">😴 Ядарсан</button>
+        <button onclick="chooseFeeling('stressed',this)">😣 Стресстэй</button>
+      </div>
+      <button class="action-btn" onclick="analyzeFeeling()">✨ Орчны санал авах</button>
+      <div class="result" id="aiResult">Мэдрэмжээ сонгоод санал авах товчийг дарна уу.</div>
+      <p class="notice">Тайлбар: Энэ бол AI санааг харуулсан сургалтын демо. Камер хүний сэтгэл хөдлөлийг автоматаар танихгүй, оношилгоо хийхгүй. Сонголт тань зөвхөн энэ хуудсанд ашиглагдана.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="smart-room" class="new-section"><div class="wrap">
+  <div class="head"><div class="eyebrow">08 / SMART ROOM 3D</div><h2>🏠 Ухаалаг өрөөгөө тохируулаарай</h2>
+  <p>Гэрлийн өнгө, тод байдал, өрөөний температурыг өөрчилж ухаалаг орчны загварыг туршаарай.</p></div>
+  <div class="box smart-layout">
+    <div><div class="room-stage"><div class="room3d" id="room3d">
+      <div class="room-back" id="roomBack"></div><div class="room-floor"></div>
+      <div class="room-window"></div><div class="room-lamp">💡</div><div class="room-sofa">🛋️</div>
+    </div></div>
+    <p class="small" id="roomStatus" style="text-align:center">Өрөөний горим: Тайван 🌿</p></div>
+    <div><div class="control"><label>💡 Гэрлийн тод байдал <span id="brightVal">70%</span></label><input id="brightness" type="range" min="15" max="100" value="70" oninput="updateRoom()"></div>
+      <div class="control"><label>🌡️ Температур <span id="tempVal">22°C</span></label><input id="temperature" type="range" min="16" max="30" value="22" oninput="updateRoom()"></div>
+      <h3>Орчны горим сонгох</h3><div class="mood-choices">
+        <button onclick="roomMode('calm')">🌿 Тайван</button><button onclick="roomMode('focus')">📚 Төвлөрөх</button><button onclick="roomMode('energy')">☀️ Эрч хүч</button>
+      </div><p class="notice">Энэ нь 3D мэт харагдах веб симулятор бөгөөд бодит гэрэл, халаагуурыг удирдахгүй. Бодит IoT төхөөрөмжтэй холбох боломжтой загвар юм.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="real-iot" class="new-section"><div class="wrap">
+  <div class="head"><div class="eyebrow">09 / REAL LIFE IoT</div><h2>🌐 IoT бодит амьдралд</h2>
+  <p>Сэтгэл судлалын ойлголттой холбогдож болох бодит хэрэглээний жишээнүүд.</p></div>
+  <div class="example-grid">
+    <div class="example-card"><div class="ico">⌚</div><h3>Ухаалаг цаг</h3><p>Зүрхний цохилт, хөдөлгөөн, нойрны мэдээллийг хэмжиж, амралт болон дасгалын дадлаа ажиглахад тусална.</p></div>
+    <div class="example-card"><div class="ico">💡</div><h3>Ухаалаг гэрэл</h3><p>Хэрэглэгчийн сонгосон горимд гэрлийн өнгө, тод байдлыг тохируулж сурах болон амрах орчин бүрдүүлнэ.</p></div>
+    <div class="example-card"><div class="ico">🎓</div><h3>Ухаалаг анги</h3><p>Дуу чимээ, гэрэлтүүлгийг хэмжиж, суралцахад тохиромжтой орчныг бүрдүүлэхэд тусална.</p></div>
+    <div class="example-card"><div class="ico">🪑</div><h3>Ухаалаг сандал</h3><p>Суух байрлал, удаан суусан хугацааг ажиглаж, завсарлага авахыг сануулж болно.</p></div>
+    <div class="example-card"><div class="ico">🏡</div><h3>Ухаалаг гэр</h3><p>Хөдөлгөөн болон орчны мэдрэгчээр гэрэлтүүлэг, агааржуулалтыг хэрэглэгчийн хэрэгцээнд тохируулна.</p></div>
+    <div class="example-card"><div class="ico">🌙</div><h3>Ухаалаг унтлагын өрөө</h3><p>Температур, гэрлийн тохиргоогоор амрахад таатай орчин бүрдүүлэхэд дэмжлэг үзүүлнэ.</p></div>
+  </div>
+</div></section>
+
+<section id="quiz"><div class="wrap"><div class="head"><div class="eyebrow">06 / МЭДЛЭГЭЭ ШАЛГАХ</div><h2>Mind × IoT сорил</h2><p>3 асуултад хариулаад оноогоо үзээрэй.</p></div><div class="box quizbox"><div class="small" id="progress">Асуулт 1 / 3 · Оноо: 0</div><div class="q" id="question"></div><div class="answers" id="answers"></div><div id="feedback"></div><button class="btn primary" id="next" style="display:none" onclick="nextQ()">Дараагийнх →</button></div></div></section>
+</main><footer>MIND × IoT · Хүн төвтэй ухаалаг ирээдүй<br><span class="small">Сургалтын зориулалттай танилцуулгын веб сайт</span></footer>
+<script>
+function setMood(type,btn){document.querySelectorAll('.mood').forEach(x=>x.classList.remove('active'));btn.classList.add('active');let s=document.getElementById('scene'),a=document.getElementById('advice'),t=document.getElementById('sceneTitle'),d=document.getElementById('sceneDesc'),m=document.getElementById('meter'),mt=document.getElementById('meterText');s.className='scene '+type;
+if(type==='calm'){s.textContent='🌿';a.textContent='Санал: зөөлөн гэрэл, намуухан дуу чимээ, тав тухтай температур.';t.textContent='Тайван орчин';d.textContent='Амрах эсвэл тайвнаар суухад зориулсан тохиргооны жишээ.';m.style.width='35%';mt.textContent='Зөөлөн гэрэлтүүлгийн жишээ'}
+if(type==='focus'){s.textContent='📚';a.textContent='Санал: хангалттай гэрэл, анхаарал сарниулах дуу чимээг багасгах.';t.textContent='Төвлөрөх орчин';d.textContent='Унших, хичээл хийхэд тохиромжтой байж болох орчны жишээ.';m.style.width='70%';mt.textContent='Төвлөрөлд чиглэсэн тохиргооны жишээ'}
+if(type==='energy'){s.textContent='☀️';a.textContent='Санал: илүү тод гэрэл, агаар сэлгэлт, богино хөдөлгөөний завсарлага.';t.textContent='Эрч хүчтэй орчин';d.textContent='Идэвхтэй ажиллахад зориулсан орчны тохиргооны жишээ.';m.style.width='95%';mt.textContent='Тод гэрэлтүүлгийн жишээ'}}
+const qs=[{q:'IoT гэж юу вэ?',a:['Эд зүйлсийн интернэт','Зөвхөн компьютерийн тоглоом','Зураг засварлах програм','Цахилгаан станц'],c:0,e:'IoT нь төхөөрөмжүүдийг сүлжээгээр холбож мэдээлэл солилцуулах технологи.'},{q:'Хүний анхаарал төвлөрөлд орчны ямар хүчин зүйл нөлөөлж болох вэ?',a:['Зөвхөн ханын өнгө','Дуу чимээ ба гэрэлтүүлэг','Компьютерийн брэнд','Интернэтийн нэр'],c:1,e:'Дуу чимээ, гэрэлтүүлэг нь суралцах орчныг бүрдүүлэхэд чухал.'},{q:'Сэтгэл хөдлөлийн өгөгдөлтэй ажиллахдаа юуг нэн түрүүнд анхаарах вэ?',a:['Зөвшөөрөл ба нууцлал','Бүх мэдээллийг нийтлэх','Хэрэглэгчид хэлэхгүй байх','Өгөгдлийг хязгааргүй хадгалах'],c:0,e:'Хэрэглэгчийн зөвшөөрөл, мэдээллийн нууцлал зайлшгүй чухал.'}];let qi=0,score=0,done=false;
+function render(){done=false;let q=qs[qi];document.getElementById('progress').textContent=`Асуулт ${qi+1} / 3 · Оноо: ${score}`;document.getElementById('question').textContent=q.q;document.getElementById('feedback').textContent='';document.getElementById('next').style.display='none';let box=document.getElementById('answers');box.innerHTML='';q.a.forEach((v,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=v;b.onclick=()=>answer(i,b);box.appendChild(b)})}
+function answer(i,b){if(done)return;done=true;let q=qs[qi];if(i===q.c){score++;b.classList.add('good');document.getElementById('feedback').textContent='Зөв! '+q.e}else{b.classList.add('bad');document.querySelectorAll('.answer')[q.c].classList.add('good');document.getElementById('feedback').textContent='Зөв хариулт: '+q.a[q.c]+'. '+q.e}document.getElementById('progress').textContent=`Асуулт ${qi+1} / 3 · Оноо: ${score}`;document.getElementById('next').textContent=qi===2?'Үр дүн харах':'Дараагийнх →';document.getElementById('next').style.display='inline-block'}
+function nextQ(){if(qi<2){qi++;render()}else{document.getElementById('question').textContent=`Таны үр дүн: ${score}/3`;document.getElementById('answers').innerHTML='';document.getElementById('feedback').textContent=score===3?'Маш сайн! Сэдвээ сайн ойлгожээ.':'Сайн оролдлого! Мэдээллээ дахин уншаад сорилоо давтаарай.';let b=document.getElementById('next');b.textContent='Дахин эхлэх';b.onclick=()=>{qi=0;score=0;b.onclick=nextQ;render()}}}render();
+
+let cameraStream=null, selectedFeeling=null;
+async function startCamera(){
+  const video=document.getElementById('moodVideo'), placeholder=document.getElementById('camPlaceholder'), status=document.getElementById('cameraStatus');
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){status.textContent='Таны browser камер ашиглах боломжгүй байна. HTTPS эсвэл localhost ашиглана уу.';return;}
+  try{cameraStream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});video.srcObject=cameraStream;video.style.display='block';placeholder.style.display='none';status.textContent='Камер аслаа. Дүрсийг хадгалахгүй.';}
+  catch(e){status.textContent='Камер ашиглах зөвшөөрөл олгогдсонгүй эсвэл камер олдсонгүй.';}
+}
+function stopCamera(){if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}const v=document.getElementById('moodVideo');v.srcObject=null;v.style.display='none';document.getElementById('camPlaceholder').style.display='grid';document.getElementById('cameraStatus').textContent='Камер унтарсан.';}
+function chooseFeeling(feeling,btn){selectedFeeling=feeling;document.querySelectorAll('#ai-lab .mood-choices button').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');}
+function analyzeFeeling(){
+ const data={calm:['🌿 Тайван орчин','Зөөлөн гэрэл, намуухан хөгжим, 21–23°C орчныг туршаарай.'],happy:['🌈 Эерэг орчин','Байгалийн гэрэл, дуртай хөгжим, цэвэр агаарыг сонгоорой.'],tired:['🌙 Амралтын орчин','Дэлгэцнээс түр холдож, гэрлээ зөөлрүүлэн богино амралт аваарай.'],stressed:['🫧 Тайвшрах орчин','Дуу чимээг багасгаж, удаанаар амьсгалан тайван орчин бүрдүүлээрэй.']};
+ if(!selectedFeeling){document.getElementById('aiResult').textContent='Эхлээд мэдрэмжээ сонгоно уу.';return;}
+ const x=data[selectedFeeling];document.getElementById('aiResult').innerHTML='<strong>'+x[0]+'</strong><br>'+x[1]+'<br><span class="small">Энэ нь таны өөрийн сонголтод үндэслэсэн ерөнхий санал юм.</span>';
+}
+function updateRoom(){
+ const b=+document.getElementById('brightness').value,t=+document.getElementById('temperature').value;
+ document.getElementById('brightVal').textContent=b+'%';document.getElementById('tempVal').textContent=t+'°C';
+ document.getElementById('room3d').style.filter='brightness('+(0.45+b/100)+' )';
+ document.getElementById('roomBack').style.background='hsl('+(35+(t-22)*5)+',75%,'+(35+b*.35)+'%)';
+ document.getElementById('roomStatus').textContent='Тохируулсан орчин · Гэрэл '+b+'% · '+t+'°C';
+}
+function roomMode(mode){
+ const presets={calm:{b:45,t:22,c:'#69b7a4',label:'Тайван 🌿'},focus:{b:85,t:21,c:'#9b9be8',label:'Төвлөрөх 📚'},energy:{b:100,t:23,c:'#f0bd69',label:'Эрч хүч ☀️'}};
+ const p=presets[mode];document.getElementById('brightness').value=p.b;document.getElementById('temperature').value=p.t;
+ document.getElementById('roomBack').style.background=p.c;updateRoom();document.getElementById('roomStatus').textContent='Өрөөний горим: '+p.label;
+}
+
+</script></body></html>
